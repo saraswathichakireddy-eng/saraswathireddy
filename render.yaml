@@ -1,0 +1,35 @@
+services:
+  # Base API Service
+  - type: web
+    name: finaccess-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: finaccess-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: "HS256"
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+
+  # Streamlit Frontend Service
+  - type: web
+    name: finaccess-frontend
+    runtime: docker
+    dockerfilePath: ./Dockerfile.frontend
+    envVars:
+      - key: API_URL
+        fromService:
+          type: web
+          name: finaccess-api
+          property: url
+
+databases:
+  # PostgreSQL free tier
+  - name: finaccess-db
+    plan: free
+    version: "15"
