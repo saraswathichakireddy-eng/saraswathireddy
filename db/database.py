@@ -7,8 +7,8 @@ from api.config import settings
 logger = logging.getLogger(__name__)
 
 # Use SQLite for local development so we don't block on PostgreSQL setup
-# SQLite requires different URL format for async
-DATABASE_URL = "sqlite+aiosqlite:///./finaccess.db" 
+# Vercel Serverless environment is read-only except for /tmp
+DATABASE_URL = "sqlite+aiosqlite:////tmp/finaccess.db" 
 
 # Replace asyncpg part with aiosqlite if we are using sqlite
 # This handles the tip: "If PostgreSQL setup is taking too long, use SQLite with aiosqlite as a drop-in"
